@@ -1,0 +1,28 @@
+txn_id,account_id,customer_name,txn_type,amount,txn_date,branch_id,branch_name,city,status,balance_after
+T001,ACC001,Aarav Sharma,DR,5000,2024-01-15,BR01,Andheri Branch,Mumbai,Success,45000
+T001,ACC001,Aarav Sharma,DR,5000,2024-01-15,BR01,Andheri Branch,Mumbai,Success,45000
+T002,ACC002,Priya Nair,CR,150000,2024-01-15,BR02,Connaught Place,Delhi,Success,320000
+T003,ACC003,Rohit Menon,TF,-200,2024-01-15,BR01,Andheri Branch,Mumbai,Failed,28000
+T004,ACC004,Sneha Iyer,DR,2500,2024-01-16,BR03,Koramangala,Bengaluru,Success,12500
+T005,,Kiran Rao,CR,8000,2024-01-16,BR02,Connaught Place,Delhi,Success,95000
+T006,ACC005,Divya Pillai,DR,250000,2024-01-16,BR04,T Nagar,Chennai,Success,180000
+T007,ACC006,Arjun Reddy,TF,15000,2024-01-17,BR01,Andheri Branch,Mumbai,Success,67000
+T008,ACC007,Meena Krishnan,CR,500000,2024-01-17,BR03,Koramangala,Bengaluru,Success,750000
+T009,ACC008,Suresh Patel,DR,3000,2024-01-17,BR02,Connaught Place,Delhi,Failed,0
+T010,ACC001,Aarav Sharma,CR,75000,2024-01-18,BR04,T Nagar,Chennai,Success,120000
+T011,ACC009,Lakshmi Bhat,TF,,2024-01-18,BR01,Andheri Branch,Mumbai,Failed,55000
+T012,ACC010,Vijay Kumar,DR,1200,2024-01-18,BR03,Koramangala,Bengaluru,Success,33800
+T013,ACC002,Priya Nair,CR,200000,2024-01-19,BR02,Connaught Place,Delhi,Success,520000
+T014,ACC011,Ananya Das,DR,8500,2024-01-19,BR04,T Nagar,Chennai,Success,41500
+T015,ACC003,Rohit Menon,TF,25000,2024-01-19,BR01,Andheri Branch,Mumbai,Success,3000
+T016,ACC012,Ramesh Nair,CR,45000,2024-01-20,BR03,Koramangala,Bengaluru,Success,89000
+T017,ACC013,Kavitha Menon,DR,180000,2024-01-20,BR02,Connaught Place,Delhi,Success,220000
+T017,ACC013,Kavitha Menon,DR,180000,2024-01-20,BR02,Connaught Place,Delhi,Success,220000
+T018,ACC014,Anil Sharma,TF,9000,2024-01-21,BR04,T Nagar,Chennai,Success,61000
+T019,ACC015,Deepa Rao,CR,350000,2024-01-21,BR01,Andheri Branch,Mumbai,Success,490000
+T020,,Sanjay Pillai,DR,4500,2024-01-22,BR03,Koramangala,Bengaluru,Failed,0
+T021,ACC016,Pooja Reddy,TF,12000,2024-01-22,BR02,Connaught Place,Delhi,Success,38000
+T022,ACC017,Harish Iyer,CR,28000,2024-01-23,BR04,T Nagar,Chennai,Success,112000
+T023,ACC018,Nisha Kumar,DR,750000,2024-01-23,BR01,Andheri Branch,Mumbai,Success,250000
+T024,ACC019,Prasad Bhat,TF,6500,2024-01-24,BR03,Koramangala,Bengaluru,Success,73500
+T025,ACC020,Jyothi Nair,CR,95000,2024-01-24,BR02,Connaught Place,Delhi,Success,215000
