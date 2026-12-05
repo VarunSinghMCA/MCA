@@ -1,0 +1,1459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2547254 - Transfer Learning</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.65;
+        color: #222;
+        background: #f2f4f7;
+        margin: 0;
+    }
+
+    .document {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 55px 65px;
+        background: white;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    }
+
+    h1, h2, h3 {
+        color: #17365d;
+        line-height: 1.3;
+    }
+
+    h1 {
+        font-size: 30px;
+        text-align: center;
+    }
+
+    h2 {
+        font-size: 23px;
+        border-bottom: 2px solid #17365d;
+        padding-bottom: 7px;
+        margin-top: 38px;
+    }
+
+    h3 {
+        font-size: 17px;
+        margin-top: 24px;
+    }
+
+    p {
+        margin: 10px 0;
+    }
+
+    li {
+        margin-bottom: 6px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0 22px;
+        font-size: 14px;
+    }
+
+    th, td {
+        border: 1px solid #cbd2da;
+        padding: 9px;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    th {
+        background: #e8eef6;
+        color: #17365d;
+    }
+
+    pre {
+        background: #f3f5f7;
+        border: 1px solid #dce1e7;
+        border-radius: 5px;
+        padding: 14px;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    code {
+        font-family: Consolas, monospace;
+    }
+
+    .cover {
+        text-align: center;
+        padding: 100px 0 80px;
+        border-bottom: 2px solid #17365d;
+        margin-bottom: 35px;
+    }
+
+    .cover h1 {
+        font-size: 34px;
+    }
+
+    .subtitle {
+        color: #555;
+        font-size: 18px;
+    }
+
+    .meta {
+        margin-top: 55px;
+        line-height: 2;
+    }
+
+    .note {
+        background: #eef4fb;
+        border-left: 4px solid #34699a;
+        padding: 12px 16px;
+        margin: 16px 0;
+    }
+
+    .exam {
+        background: #f5f6f8;
+        border: 1px solid #d9dee5;
+        padding: 12px 16px;
+        margin: 16px 0;
+    }
+
+    .small {
+        color: #555;
+        font-size: 13px;
+    }
+
+    .page-break {
+        page-break-before: always;
+    }
+
+    @media print {
+        body {
+            background: white;
+            font-size: 11pt;
+        }
+
+        .document {
+            max-width: none;
+            margin: 0;
+            padding: 0;
+            box-shadow: none;
+        }
+
+        h2 {
+            break-after: avoid;
+        }
+
+        h3 {
+            break-after: avoid;
+        }
+
+        table, pre, .note, .exam {
+            break-inside: avoid;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        @page {
+            size: A4;
+            margin: 17mm;
+        }
+    }
+</style>
+</head>
+
+<body>
+<div class="document">
+
+<!-- COVER PAGE -->
+<div class="cover">
+    <h1>TRANSFER LEARNING</h1>
+    <p class="subtitle">Study Notes and Technical Concepts</p>
+
+    <div class="meta">
+        <p><strong>Subject:</strong> Deep Learning</p>
+        <p><strong>Model Used for Text Generation:</strong> GPT-6</p>
+        <p><strong>Reg No.:</strong> 2547254</p>
+    </div>
+</div>
+
+<h2>Original Prompts</h2>
+<p>The following prompts were used to prepare these study notes:</p>
+<ol>
+    <li>encoder</li>
+    <li>decoder</li>
+    <li>light weight models</li>
+    <li>partial fine tuneing</li>
+    <li>unfreezy</li>
+    <li>feature extraction</li>
+    <li>quantization</li>
+    <li>adaptation mkodel</li>
+    <li>cetatrofic forgetting layer</li>
+    <li>Hardware requirements for building a model</li>
+    
+</ol>
+
+<p class="small">
+    Note: The Encoder and Decoder topics have been revised to cover
+    Transformer Encoder Architecture and Transformer Architecture,
+    following the suggested topics from the original explanations.
+</p>
+
+<!-- TOPIC 1 -->
+<div class="page-break"></div>
+<h2>1. Transformer Encoder Architecture</h2>
+
+<h3>Introduction</h3>
+<p>
+The Transformer is a deep learning architecture introduced for
+sequence-processing tasks. Its encoder is responsible for understanding
+the input sequence and creating contextual representations of its tokens.
+</p>
+
+<p>
+Unlike traditional recurrent neural networks, the Transformer uses
+self-attention mechanisms to process relationships between tokens.
+This allows tokens to be processed in parallel during training.
+</p>
+
+<h3>What is an Encoder?</h3>
+<p>
+An encoder is a neural network component that converts input data into
+a meaningful internal representation. In a Transformer, the encoder
+takes input tokens and generates contextualized representations that
+contain information about relationships between different tokens.
+</p>
+
+<h3>Transformer Encoder Architecture</h3>
+<p>
+A standard Transformer encoder layer consists of two major sublayers:
+</p>
+<ol>
+    <li>Multi-Head Self-Attention</li>
+    <li>Position-wise Feed-Forward Network</li>
+</ol>
+
+<p>
+Each sublayer is combined with residual connections and layer
+normalization.
+</p>
+
+<h3>1. Input Embedding</h3>
+<p>
+The input sentence is first divided into tokens. Each token is converted
+into a numerical vector called an embedding.
+</p>
+
+<p>
+For example, the sentence "Deep learning is useful" is converted into
+token representations before being passed through the encoder.
+</p>
+
+<h3>2. Positional Encoding</h3>
+<p>
+Since the Transformer does not use recurrence to understand sequence
+order, positional information is added to the token embeddings.
+This helps the model understand the relative or absolute position
+of tokens in a sequence.
+</p>
+
+<h3>3. Multi-Head Self-Attention</h3>
+<p>
+Self-attention allows each token to examine other tokens in the input
+sequence and determine which ones are important for understanding
+its meaning.
+</p>
+
+<p>
+For example, in the sentence "The animal did not cross the road
+because it was tired", attention helps the model understand the
+relationship between "it" and "animal".
+</p>
+
+<p>The attention mechanism uses three vectors:</p>
+<ul>
+    <li><strong>Query (Q):</strong> Represents what a token is looking for.</li>
+    <li><strong>Key (K):</strong> Represents information used to match queries.</li>
+    <li><strong>Value (V):</strong> Represents the information passed forward.</li>
+</ul>
+
+<p>The scaled dot-product attention formula is:</p>
+<p><strong>Attention(Q, K, V) = softmax(QK<sup>T</sup> / √d<sub>k</sub>)V</strong></p>
+
+<p>
+Here, d<sub>k</sub> is the dimension of the key vectors. Scaling helps
+keep attention scores in a suitable range.
+</p>
+
+<h3>4. Multi-Head Attention</h3>
+<p>
+Instead of performing attention only once, multi-head attention performs
+multiple attention operations in parallel. Each head can learn different
+relationships between tokens.
+</p>
+
+<p>
+The outputs from the different heads are combined and passed through
+a linear transformation.
+</p>
+
+<h3>5. Add and Layer Normalization</h3>
+<p>
+Residual connections add the input of a sublayer to its output.
+Layer normalization helps stabilize the learning process.
+</p>
+
+<h3>6. Feed-Forward Network</h3>
+<p>
+The feed-forward network applies transformations independently to
+each token representation. It usually contains two linear layers
+with a non-linear activation function between them.
+</p>
+
+<h3>7. Encoder Output</h3>
+<p>
+The encoder produces contextual representations of all input tokens.
+These representations can be passed to a decoder or used directly
+for tasks such as classification.
+</p>
+
+<h3>Encoder Architecture Flow</h3>
+<pre>
+Input Sentence
+      |
+      v
+Tokenization
+      |
+      v
+Token Embeddings
+      |
+      v
+Positional Encoding
+      |
+      v
+Multi-Head Self-Attention
+      |
+      v
+Add & Layer Normalization
+      |
+      v
+Feed-Forward Network
+      |
+      v
+Add & Layer Normalization
+      |
+      v
+Encoder Output
+</pre>
+
+<h3>Important Components</h3>
+<table>
+    <tr><th>Component</th><th>Purpose</th></tr>
+    <tr><td>Embedding</td><td>Converts tokens into numerical vectors.</td></tr>
+    <tr><td>Positional Encoding</td><td>Provides sequence-order information.</td></tr>
+    <tr><td>Self-Attention</td><td>Captures relationships between tokens.</td></tr>
+    <tr><td>Multi-Head Attention</td><td>Learns different relationships in parallel.</td></tr>
+    <tr><td>Feed-Forward Network</td><td>Transforms token representations.</td></tr>
+    <tr><td>Layer Normalization</td><td>Helps stabilize training.</td></tr>
+    <tr><td>Residual Connection</td><td>Helps information and gradients flow through layers.</td></tr>
+</table>
+
+<h3>Applications of Transformer Encoders</h3>
+<ul>
+    <li>Text classification</li>
+    <li>Sentiment analysis</li>
+    <li>Named Entity Recognition</li>
+    <li>Question answering</li>
+    <li>Language understanding</li>
+</ul>
+
+<p>
+Examples of encoder-based models include BERT and its variants.
+</p>
+
+<div class="exam">
+    <strong>Exam Definition:</strong>
+    A Transformer encoder processes input tokens using embeddings,
+    positional information, multi-head self-attention, and feed-forward
+    networks to generate contextual representations of the input sequence.
+</div>
+
+<!-- TOPIC 2 -->
+<h2>2. Transformer Architecture</h2>
+
+<h3>Introduction</h3>
+<p>
+The Transformer is a neural network architecture based on attention
+mechanisms. It was introduced in the research paper
+"Attention Is All You Need" in 2017.
+</p>
+
+<p>
+The original Transformer contains two main components:
+</p>
+<ol>
+    <li><strong>Encoder:</strong> Processes and understands the input sequence.</li>
+    <li><strong>Decoder:</strong> Generates an output sequence using the encoded information.</li>
+</ol>
+
+<h3>Overall Transformer Architecture</h3>
+<pre>
+             INPUT SEQUENCE
+                    |
+                    v
+             Input Embedding
+                    |
+                    v
+             Positional Encoding
+                    |
+                    v
+              ENCODER STACK
+                    |
+                    | Encoder Output
+                    v
+              DECODER STACK
+                    ^
+                    |
+             Output Embedding
+                    |
+             Positional Encoding
+                    |
+                    v
+             Linear Layer
+                    |
+                    v
+              Softmax Layer
+                    |
+                    v
+             OUTPUT SEQUENCE
+</pre>
+
+<h3>1. Encoder</h3>
+<p>
+The encoder reads the input sequence and generates contextual
+representations. It contains self-attention and feed-forward
+network layers.
+</p>
+
+<h3>2. Decoder</h3>
+<p>
+The decoder generates the output sequence one token at a time in the
+original autoregressive Transformer. It uses previously generated
+tokens and information from the encoder.
+</p>
+
+<p>The original Transformer decoder contains:</p>
+<ul>
+    <li>Masked Multi-Head Self-Attention</li>
+    <li>Encoder-Decoder Cross-Attention</li>
+    <li>Feed-Forward Network</li>
+    <li>Residual Connections and Layer Normalization</li>
+</ul>
+
+<h3>3. Masked Self-Attention</h3>
+<p>
+Masked self-attention prevents the decoder from looking at future
+output tokens while predicting the current token. This ensures that
+the model generates tokens in the correct order.
+</p>
+
+<h3>4. Cross-Attention</h3>
+<p>
+Cross-attention allows the decoder to use information produced by
+the encoder. The decoder's queries interact with the encoder's
+keys and values to focus on relevant input information.
+</p>
+
+<h3>5. Linear and Softmax Layers</h3>
+<p>
+The decoder output is passed through a linear layer to produce
+scores for possible next tokens. Softmax converts these scores
+into probabilities.
+</p>
+
+<h3>Working of Transformer</h3>
+<ol>
+    <li>The input sentence is tokenized.</li>
+    <li>Tokens are converted into embeddings.</li>
+    <li>Positional information is added.</li>
+    <li>The encoder processes the input using self-attention.</li>
+    <li>The decoder receives the encoder output.</li>
+    <li>The decoder uses masked self-attention and cross-attention.</li>
+    <li>A probability distribution is generated for the next token.</li>
+    <li>The process continues until the output sequence is completed.</li>
+</ol>
+
+<h3>Encoder vs Decoder</h3>
+<table>
+    <tr><th>Encoder</th><th>Decoder</th></tr>
+    <tr>
+        <td>Understands the input sequence.</td>
+        <td>Generates the output sequence.</td>
+    </tr>
+    <tr>
+        <td>Uses bidirectional self-attention in the original Transformer.</td>
+        <td>Uses masked self-attention.</td>
+    </tr>
+    <tr>
+        <td>Creates contextual representations.</td>
+        <td>Uses encoder information through cross-attention.</td>
+    </tr>
+    <tr>
+        <td>Used in BERT-style models.</td>
+        <td>Used in the original Transformer decoder and encoder-decoder models.</td>
+    </tr>
+</table>
+
+<h3>Types of Transformer Models</h3>
+<table>
+    <tr><th>Type</th><th>Architecture</th><th>Example</th></tr>
+    <tr>
+        <td>Encoder-only</td>
+        <td>Uses only the encoder stack.</td>
+        <td>BERT</td>
+    </tr>
+    <tr>
+        <td>Decoder-only</td>
+        <td>Uses only the decoder-style stack with causal self-attention.</td>
+        <td>GPT</td>
+    </tr>
+    <tr>
+        <td>Encoder-Decoder</td>
+        <td>Uses both encoder and decoder stacks.</td>
+        <td>T5, original Transformer</td>
+    </tr>
+</table>
+
+<h3>Advantages of Transformers</h3>
+<ul>
+    <li>Can process tokens in parallel during encoder training.</li>
+    <li>Captures long-range relationships using attention.</li>
+    <li>Scales effectively to large datasets and models.</li>
+    <li>Can be applied to language, vision, and other sequence tasks.</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+    <li>Self-attention can have high memory and computational costs for long sequences.</li>
+    <li>Large models require substantial hardware resources.</li>
+    <li>Training can require large datasets and significant computation.</li>
+</ul>
+
+<div class="exam">
+    <strong>Exam Definition:</strong>
+    A Transformer is an attention-based neural network architecture
+    consisting of encoder and decoder components. It uses self-attention,
+    positional encoding, and feed-forward networks to process and
+    generate sequences.
+</div>
+
+<!-- TOPIC 3 -->
+<h2>3. Lightweight Models</h2>
+
+<h3>Definition</h3>
+<p>
+A lightweight model is a machine learning or deep learning model designed
+to use fewer computational resources, memory, and processing power while
+maintaining acceptable accuracy.
+</p>
+
+<p>
+Traditional deep learning models can contain millions or billions of
+parameters. Such models require powerful GPUs and large amounts of memory.
+Lightweight models are optimized so they can run on devices with limited
+resources, such as smartphones, embedded systems, and IoT devices.
+</p>
+
+<h3>Why are Lightweight Models Needed?</h3>
+<ul>
+    <li><strong>Low memory usage:</strong> They require less RAM and storage.</li>
+    <li><strong>Faster inference:</strong> They produce predictions quickly.</li>
+    <li><strong>Lower power consumption:</strong> Useful for battery-powered devices.</li>
+    <li><strong>Reduced cost:</strong> They can run on less expensive hardware.</li>
+    <li><strong>Edge deployment:</strong> They can operate directly on local devices.</li>
+</ul>
+
+<h3>Examples of Lightweight Models</h3>
+<table>
+    <tr>
+        <th>Model</th>
+        <th>Description</th>
+        <th>Common Use</th>
+    </tr>
+    <tr>
+        <td>MobileNet</td>
+        <td>Uses depthwise separable convolutions to reduce computation.</td>
+        <td>Mobile image classification</td>
+    </tr>
+    <tr>
+        <td>EfficientNet</td>
+        <td>Balances network depth, width, and resolution.</td>
+        <td>Image recognition</td>
+    </tr>
+    <tr>
+        <td>SqueezeNet</td>
+        <td>Uses fewer parameters while maintaining competitive accuracy.</td>
+        <td>Embedded vision</td>
+    </tr>
+    <tr>
+        <td>ShuffleNet</td>
+        <td>Uses channel shuffle operations to improve efficiency.</td>
+        <td>Mobile devices</td>
+    </tr>
+</table>
+
+<h3>Techniques Used to Build Lightweight Models</h3>
+<ol>
+    <li><strong>Pruning:</strong> Removes unnecessary weights or connections.</li>
+    <li><strong>Quantization:</strong> Reduces numerical precision, such as FP32 to INT8.</li>
+    <li><strong>Knowledge Distillation:</strong> Trains a smaller student model using a larger teacher model.</li>
+    <li><strong>Efficient Architecture:</strong> Uses computationally efficient layers and operations.</li>
+</ol>
+
+<h3>Advantages and Limitations</h3>
+<table>
+    <tr><th>Advantages</th><th>Limitations</th></tr>
+    <tr>
+        <td>Fast execution</td>
+        <td>May have lower accuracy</td>
+    </tr>
+    <tr>
+        <td>Less memory required</td>
+        <td>May have reduced model capacity</td>
+    </tr>
+    <tr>
+        <td>Suitable for mobile devices</td>
+        <td>May require careful optimization</td>
+    </tr>
+</table>
+
+<div class="exam">
+    <strong>Exam Definition:</strong>
+    Lightweight models are optimized deep learning models that require
+    less memory, computation, and power while maintaining acceptable
+    performance. Examples include MobileNet, SqueezeNet, and ShuffleNet.
+</div>
+
+<!-- TOPIC 4 -->
+<h2>4. Partial Fine-Tuning</h2>
+
+<h3>Definition</h3>
+<p>
+Partial fine-tuning is a transfer learning technique in which only selected
+layers of a pre-trained neural network are trained on a new dataset, while
+the remaining layers are kept frozen.
+</p>
+
+<p>
+A pre-trained model has already learned useful patterns from a large dataset.
+Instead of training the entire network again, we selectively update certain
+layers to adapt the model to a new task.
+</p>
+
+<h3>How Does It Work?</h3>
+<ol>
+    <li>Load a pre-trained model such as MobileNet or ResNet.</li>
+    <li>Remove or replace its original classification head if required.</li>
+    <li>Freeze most of the pre-trained layers.</li>
+    <li>Unfreeze selected deeper layers.</li>
+    <li>Train the selected layers using the new dataset.</li>
+    <li>Evaluate the model on validation data.</li>
+</ol>
+
+<h3>Example</h3>
+<p>
+Suppose we have a model trained on ImageNet and want to classify medical
+images into different categories. Early layers may already recognize
+edges, textures, and shapes. We can preserve these layers and fine-tune
+some deeper layers for medical image classification.
+</p>
+
+<h3>Keras Example</h3>
+<pre><code>import tensorflow as tf
+
+base_model = tf.keras.applications.MobileNetV2(
+    weights="imagenet",
+    include_top=False,
+    input_shape=(224, 224, 3)
+)
+
+# Freeze the base model
+base_model.trainable = False
+
+# Add a new classification head
+model = tf.keras.Sequential([
+    base_model,
+    tf.keras.layers.GlobalAveragePooling2D(),
+    tf.keras.layers.Dense(128, activation="relu"),
+    tf.keras.layers.Dense(5, activation="softmax")
+])
+
+# Unfreeze only selected layers
+base_model.trainable = True
+
+for layer in base_model.layers[:-20]:
+    layer.trainable = False
+
+model.compile(
+    optimizer=tf.keras.optimizers.Adam(learning_rate=0.0001),
+    loss="categorical_crossentropy",
+    metrics=["accuracy"]
+)</code></pre>
+
+<h3>Advantages</h3>
+<ul>
+    <li>Requires less training time than full fine-tuning.</li>
+    <li>Reduces computational requirements.</li>
+    <li>Preserves useful features learned from the original dataset.</li>
+    <li>Can reduce overfitting when the new dataset is small.</li>
+</ul>
+
+<h3>Partial Fine-Tuning vs Full Fine-Tuning</h3>
+<table>
+    <tr><th>Partial Fine-Tuning</th><th>Full Fine-Tuning</th></tr>
+    <tr>
+        <td>Only selected layers are trained.</td>
+        <td>All or nearly all layers are trained.</td>
+    </tr>
+    <tr>
+        <td>Less computational cost.</td>
+        <td>Higher computational cost.</td>
+    </tr>
+    <tr>
+        <td>Preserves most pre-trained weights.</td>
+        <td>Can modify all pre-trained weights.</td>
+    </tr>
+    <tr>
+        <td>Useful with smaller datasets.</td>
+        <td>Can be useful when sufficient data is available.</td>
+    </tr>
+</table>
+
+<div class="exam">
+    <strong>Exam Definition:</strong>
+    Partial fine-tuning is a transfer learning method where only selected
+    layers of a pre-trained model are updated for a new task, while the
+    remaining layers retain their learned weights.
+</div>
+
+<!-- TOPIC 5 -->
+<h2>5. Unfreezing</h2>
+
+<h3>Definition</h3>
+<p>
+Unfreezing is the process of making previously frozen layers of a
+pre-trained neural network trainable so that their weights can be updated
+during training.
+</p>
+
+<p>
+In transfer learning, layers are often frozen initially to preserve the
+knowledge learned from the original dataset. Later, some layers can be
+unfrozen to adapt the model to the new dataset.
+</p>
+
+<h3>Frozen vs Unfrozen Layers</h3>
+<table>
+    <tr><th>Frozen Layer</th><th>Unfrozen Layer</th></tr>
+    <tr>
+        <td>Weights are not updated during training.</td>
+        <td>Weights are updated during training.</td>
+    </tr>
+    <tr>
+        <td>Preserves previously learned features.</td>
+        <td>Adapts learned features to the new task.</td>
+    </tr>
+    <tr>
+        <td>Requires less training computation.</td>
+        <td>Requires additional training computation.</td>
+    </tr>
+</table>
+
+<h3>Working Process</h3>
+<ol>
+    <li>Load a pre-trained model.</li>
+    <li>Freeze all its layers.</li>
+    <li>Train a new classification head.</li>
+    <li>Unfreeze selected deeper layers.</li>
+    <li>Use a small learning rate.</li>
+    <li>Continue training to adapt the model.</li>
+</ol>
+
+<h3>Keras Example</h3>
+<pre><code># Freeze all layers initially
+base_model.trainable = False
+
+# Train the classification head first
+model.compile(
+    optimizer="adam",
+    loss="categorical_crossentropy",
+    metrics=["accuracy"]
+)
+
+# Later, unfreeze the base model
+base_model.trainable = True
+
+# Freeze all but the last 20 layers
+for layer in base_model.layers[:-20]:
+    layer.trainable = False
+
+# Recompile with a smaller learning rate
+model.compile(
+    optimizer=tf.keras.optimizers.Adam(learning_rate=0.0001),
+    loss="categorical_crossentropy",
+    metrics=["accuracy"]
+)
+
+# Continue training
+model.fit(train_data, epochs=5)</code></pre>
+
+<div class="note">
+    <strong>Important:</strong> After changing the trainable status of
+    layers in Keras, compile the model again before continuing training.
+    A low learning rate is generally recommended during fine-tuning.
+</div>
+
+<h3>Why is Unfreezing Important?</h3>
+<ul>
+    <li>Allows the model to learn task-specific features.</li>
+    <li>Improves adaptation to a new dataset.</li>
+    <li>Provides control over which layers are updated.</li>
+</ul>
+
+<div class="exam">
+    <strong>Exam Definition:</strong>
+    Unfreezing means enabling selected frozen layers of a pre-trained
+    network to update their weights during training for better adaptation
+    to a target task.
+</div>
+
+<!-- TOPIC 6 -->
+<h2>6. Feature Extraction</h2>
+
+<h3>Definition</h3>
+<p>
+Feature extraction is a transfer learning approach in which a pre-trained
+model is used to extract useful features from input data, while its
+pre-trained weights remain frozen.
+</p>
+
+<p>
+The extracted features are passed to a new classifier or another machine
+learning model to perform the required task.
+</p>
+
+<h3>How Does Feature Extraction Work?</h3>
+<ol>
+    <li>Load a pre-trained neural network.</li>
+    <li>Remove its original classification layer if necessary.</li>
+    <li>Freeze the remaining pre-trained layers.</li>
+    <li>Pass new dataset images through the network.</li>
+    <li>Extract the learned feature representations.</li>
+    <li>Train a new classifier using these features.</li>
+</ol>
+
+<h3>Example</h3>
+<p>
+Suppose a model trained on ImageNet recognizes general visual features
+such as edges, shapes, textures, and object patterns. We can use the
+same model to extract features from a dataset of cats and dogs.
+A new classification layer can then learn to distinguish between the
+two categories.
+</p>
+
+<h3>Keras Example</h3>
+<pre><code>import tensorflow as tf
+
+base_model = tf.keras.applications.MobileNetV2(
+    weights="imagenet",
+    include_top=False,
+    input_shape=(224, 224, 3),
+    pooling="avg"
+)
+
+# Freeze all pre-trained layers
+base_model.trainable = False
+
+# Add a new classifier
+model = tf.keras.Sequential([
+    base_model,
+    tf.keras.layers.Dense(128, activation="relu"),
+    tf.keras.layers.Dense(2, activation="softmax")
+])
+
+model.compile(
+    optimizer="adam",
+    loss="categorical_crossentropy",
+    metrics=["accuracy"]
+)
+
+model.fit(train_data, epochs=10)</code></pre>
+
+<h3>Feature Extraction vs Fine-Tuning</h3>
+<table>
+    <tr><th>Feature Extraction</th><th>Fine-Tuning</th></tr>
+    <tr>
+        <td>Pre-trained layers remain frozen.</td>
+        <td>Some or all pre-trained layers are trainable.</td>
+    </tr>
+    <tr>
+        <td>Only the new classifier is trained.</td>
+        <td>Selected pre-trained weights are also updated.</td>
+    </tr>
+    <tr>
+        <td>Lower computational cost.</td>
+        <td>Usually higher computational cost.</td>
+    </tr>
+    <tr>
+        <td>Useful for small datasets.</td>
+        <td>Useful when additional task adaptation is needed.</td>
+    </tr>
+</table>
+
+<div class="exam">
+    <strong>Exam Definition:</strong>
+    Feature extraction uses a pre-trained model as a fixed feature
+    generator. Its learned weights are frozen, and a new classifier
+    is trained using the extracted features.
+</div>
+
+<!-- TOPIC 7 -->
+<h2>7. Quantization</h2>
+
+<h3>Definition</h3>
+<p>
+Quantization is a model optimization technique that reduces the precision
+of numerical values used to represent neural network weights and
+sometimes activations.
+</p>
+
+<p>
+For example, a model may originally use 32-bit floating-point numbers
+(FP32). Quantization can convert these values into 8-bit integers (INT8),
+reducing model size and potentially improving inference speed.
+</p>
+
+<h3>Why is Quantization Used?</h3>
+<ul>
+    <li>Reduces model storage requirements.</li>
+    <li>Reduces memory usage.</li>
+    <li>Can improve inference speed.</li>
+    <li>Can reduce power consumption.</li>
+    <li>Helps deploy models on mobile and edge devices.</li>
+</ul>
+
+<h3>Types of Quantization</h3>
+
+<h3>1. Post-Training Quantization (PTQ)</h3>
+<p>
+Post-training quantization is performed after the model has already
+been trained. It converts model weights, and sometimes activations,
+into lower-precision formats without requiring a complete retraining
+process.
+</p>
+
+<h3>2. Quantization-Aware Training (QAT)</h3>
+<p>
+Quantization-aware training simulates the effects of lower-precision
+operations during training. This allows the model to adapt to
+quantization and can help preserve accuracy.
+</p>
+
+<h3>Comparison</h3>
+<table>
+    <tr><th>PTQ</th><th>QAT</th></tr>
+    <tr>
+        <td>Applied after training.</td>
+        <td>Applied during training or fine-tuning.</td>
+    </tr>
+    <tr>
+        <td>Usually simpler and faster.</td>
+        <td>Requires additional training.</td>
+    </tr>
+    <tr>
+        <td>May cause some accuracy loss.</td>
+        <td>Can preserve accuracy better in difficult cases.</td>
+    </tr>
+</table>
+
+<h3>Common Precision Formats</h3>
+<table>
+    <tr><th>Format</th><th>Bits per Value</th><th>Description</th></tr>
+    <tr><td>FP32</td><td>32</td><td>Standard floating-point precision.</td></tr>
+    <tr><td>FP16</td><td>16</td><td>Half-precision floating point.</td></tr>
+    <tr><td>INT8</td><td>8</td><td>8-bit integer representation.</td></tr>
+    <tr><td>INT4</td><td>4</td><td>4-bit representation used in some compressed models.</td></tr>
+</table>
+
+<h3>TensorFlow Lite Quantization Example</h3>
+<pre><code>import tensorflow as tf
+
+# Load a trained Keras model
+model = tf.keras.models.load_model("my_model.keras")
+
+# Create a TFLite converter
+converter = tf.lite.TFLiteConverter.from_keras_model(model)
+
+# Enable default post-training optimization
+converter.optimizations = [
+    tf.lite.Optimize.DEFAULT
+]
+
+# Convert the model
+tflite_model = converter.convert()
+
+# Save the quantized model
+with open("quantized_model.tflite", "wb") as file:
+    file.write(tflite_model)</code></pre>
+
+<h3>Advantages and Disadvantages</h3>
+<table>
+    <tr><th>Advantages</th><th>Disadvantages</th></tr>
+    <tr>
+        <td>Smaller model size.</td>
+        <td>Possible accuracy reduction.</td>
+    </tr>
+    <tr>
+        <td>Lower memory usage.</td>
+        <td>Some operations may not support every precision.</td>
+    </tr>
+    <tr>
+        <td>Potentially faster inference.</td>
+        <td>Performance depends on hardware support.</td>
+    </tr>
+</table>
+
+<div class="exam">
+    <strong>Exam Definition:</strong>
+    Quantization reduces the numerical precision of model weights and
+    activations, making neural networks smaller and potentially faster
+    while attempting to maintain acceptable accuracy.
+</div>
+
+<!-- TOPIC 8 -->
+<h2>8. Model Adaptation</h2>
+
+<h3>Definition</h3>
+<p>
+Model adaptation is the process of modifying an existing pre-trained
+machine learning model so that it can perform effectively on a new
+task, dataset, or environment.
+</p>
+
+<p>
+A model trained on one dataset may not perform well on another dataset
+because the data distribution, features, or objectives may be different.
+Model adaptation helps the model adjust to these differences.
+</p>
+
+<h3>Why is Model Adaptation Needed?</h3>
+<ul>
+    <li>To use existing models for new tasks.</li>
+    <li>To reduce the need for training from scratch.</li>
+    <li>To handle changes in data distribution.</li>
+    <li>To improve performance on domain-specific datasets.</li>
+</ul>
+
+<h3>Common Model Adaptation Techniques</h3>
+
+<h3>1. Feature Extraction</h3>
+<p>
+Uses learned representations from a pre-trained model while keeping
+its original weights frozen.
+</p>
+
+<h3>2. Fine-Tuning</h3>
+<p>
+Updates some or all pre-trained model weights using data from the
+target task.
+</p>
+
+<h3>3. Partial Fine-Tuning</h3>
+<p>
+Updates only selected layers while keeping the remaining layers frozen.
+</p>
+
+<h3>4. Domain Adaptation</h3>
+<p>
+Adapts a model trained in one domain to work in another domain.
+For example, adapting a model trained on general photographs to
+recognize medical images.
+</p>
+
+<h3>5. Parameter-Efficient Fine-Tuning (PEFT)</h3>
+<p>
+Updates a small number of additional or selected parameters instead
+of modifying every parameter in a large model. Examples include
+LoRA and adapters.
+</p>
+
+<h3>Example</h3>
+<p>
+A language model trained on general text can be adapted to understand
+legal documents. The model already understands language structure,
+but adaptation helps it learn legal terminology and domain-specific
+patterns.
+</p>
+
+<h3>Model Adaptation Process</h3>
+<ol>
+    <li>Select a suitable pre-trained model.</li>
+    <li>Collect and prepare target-domain data.</li>
+    <li>Choose an adaptation technique.</li>
+    <li>Train or fine-tune the model.</li>
+    <li>Evaluate its performance on target data.</li>
+    <li>Deploy the adapted model.</li>
+</ol>
+
+<div class="exam">
+    <strong>Exam Definition:</strong>
+    Model adaptation is the process of modifying a pre-trained model
+    to perform effectively on a new task or domain using techniques
+    such as feature extraction, fine-tuning, and domain adaptation.
+</div>
+
+<!-- TOPIC 9 -->
+<h2>9. Catastrophic Forgetting</h2>
+
+<h3>Definition</h3>
+<p>
+Catastrophic forgetting is a problem in neural networks where a model
+loses previously learned knowledge when it is trained on new tasks
+or new datasets.
+</p>
+
+<p>
+When a model learns a new task, its weights may change in a way that
+damages the knowledge it acquired from earlier tasks. This can cause
+the model's performance on previous tasks to decrease significantly.
+</p>
+
+<div class="note">
+    <strong>Important clarification:</strong> Catastrophic forgetting
+    is not a specific neural network layer. It is a learning problem
+    that can occur during sequential training.
+</div>
+
+<h3>Example</h3>
+<p>
+Suppose a model is first trained to recognize cats and dogs. Later,
+the same model is trained to recognize cars and buses using only
+the new dataset.
+</p>
+
+<p>
+If the new training process changes the model's weights too much,
+it may lose its ability to recognize cats and dogs. This is known
+as catastrophic forgetting.
+</p>
+
+<h3>Why Does It Happen?</h3>
+<ul>
+    <li>New training overwrites previously learned weights.</li>
+    <li>The model is trained only on new task data.</li>
+    <li>A high learning rate may cause large weight changes.</li>
+    <li>Neural networks may share parameters across different tasks.</li>
+</ul>
+
+<h3>Techniques to Prevent Catastrophic Forgetting</h3>
+
+<h3>1. Rehearsal</h3>
+<p>
+Mixes a small portion of old training data with new data so the model
+continues to practice previously learned tasks.
+</p>
+
+<h3>2. Elastic Weight Consolidation (EWC)</h3>
+<p>
+Protects important model parameters by adding a penalty when those
+parameters change significantly during new training.
+</p>
+
+<h3>3. Knowledge Distillation</h3>
+<p>
+Uses an older model as a teacher to help a new model preserve
+previously learned knowledge.
+</p>
+
+<h3>4. Parameter Isolation</h3>
+<p>
+Uses separate parameters or components for different tasks to reduce
+interference between them.
+</p>
+
+<h3>5. Lower Learning Rate</h3>
+<p>
+Using a smaller learning rate can reduce large changes to previously
+learned weights, although it does not completely solve forgetting.
+</p>
+
+<h3>Summary Table</h3>
+<table>
+    <tr><th>Technique</th><th>Purpose</th></tr>
+    <tr><td>Rehearsal</td><td>Reuses old data during new training.</td></tr>
+    <tr><td>EWC</td><td>Protects important weights.</td></tr>
+    <tr><td>Knowledge Distillation</td><td>Transfers old knowledge to a new model.</td></tr>
+    <tr><td>Parameter Isolation</td><td>Reduces interference between tasks.</td></tr>
+</table>
+
+<div class="exam">
+    <strong>Exam Definition:</strong>
+    Catastrophic forgetting occurs when a neural network loses
+    previously learned knowledge while learning new tasks. Techniques
+    such as rehearsal, EWC, and knowledge distillation can help reduce
+    this problem.
+</div>
+
+<!-- TOPIC 10 -->
+<h2>10. Hardware Requirements for Building a Model</h2>
+
+<h3>Introduction</h3>
+<p>
+Building and training a deep learning model requires hardware resources
+to perform mathematical operations, store model parameters, process
+training data, and execute predictions.
+</p>
+
+<p>
+The required hardware depends on the model size, dataset size,
+architecture, batch size, and training requirements.
+</p>
+
+<h3>1. CPU (Central Processing Unit)</h3>
+<p>
+The CPU is responsible for general-purpose processing and coordinating
+different system operations. It is also used for data loading,
+preprocessing, and smaller machine learning workloads.
+</p>
+<ul>
+    <li>Suitable for basic machine learning tasks.</li>
+    <li>Handles data preprocessing and system operations.</li>
+    <li>Can train small neural networks, but may be slow for large models.</li>
+</ul>
+
+<h3>2. GPU (Graphics Processing Unit)</h3>
+<p>
+A GPU performs many mathematical operations in parallel. Deep learning
+models use matrix multiplication and tensor operations extensively,
+making GPUs useful for training neural networks.
+</p>
+<ul>
+    <li>Accelerates neural network training.</li>
+    <li>Supports parallel processing.</li>
+    <li>Useful for CNNs, transformers, and large models.</li>
+</ul>
+
+<h3>3. RAM (Random Access Memory)</h3>
+<p>
+RAM temporarily stores data, program instructions, and intermediate
+results during model training.
+</p>
+<ul>
+    <li>More RAM allows larger datasets and batches to be processed.</li>
+    <li>Insufficient RAM can cause slowdowns or memory errors.</li>
+</ul>
+
+<h3>4. GPU VRAM</h3>
+<p>
+VRAM is the memory available on a graphics card. It stores model
+parameters, activations, gradients, and batches during GPU training.
+</p>
+
+<h3>5. Storage</h3>
+<p>
+Storage is used for datasets, model checkpoints, libraries, and
+training outputs. SSDs generally provide faster data access than
+traditional hard drives.
+</p>
+
+<h3>6. Other Requirements</h3>
+<ul>
+    <li><strong>Cooling:</strong> Prevents overheating during long training sessions.</li>
+    <li><strong>Power Supply:</strong> Provides sufficient power to the system.</li>
+    <li><strong>Network:</strong> Useful for downloading datasets and accessing cloud resources.</li>
+</ul>
+
+<h3>Suggested Hardware by Workload</h3>
+<table>
+    <tr>
+        <th>Workload</th>
+        <th>CPU</th>
+        <th>RAM</th>
+        <th>GPU</th>
+    </tr>
+    <tr>
+        <td>Basic ML and small models</td>
+        <td>Modern multi-core CPU</td>
+        <td>8 GB or more</td>
+        <td>Optional</td>
+    </tr>
+    <tr>
+        <td>Small deep learning models</td>
+        <td>Modern multi-core CPU</td>
+        <td>16 GB or more</td>
+        <td>8 GB VRAM recommended</td>
+    </tr>
+    <tr>
+        <td>Medium deep learning models</td>
+        <td>Modern multi-core CPU</td>
+        <td>32 GB or more</td>
+        <td>12–24 GB VRAM</td>
+    </tr>
+    <tr>
+        <td>Large models</td>
+        <td>High-performance CPU</td>
+        <td>64 GB or more</td>
+        <td>Multiple or high-memory GPUs</td>
+    </tr>
+</table>
+
+<p class="small">
+    These are broad planning guidelines, not fixed requirements.
+    Actual needs vary considerably depending on architecture,
+    resolution, batch size, precision, and model size.
+</p>
+
+<h3>Cloud-Based Hardware</h3>
+<p>
+Cloud platforms provide access to computing resources without requiring
+users to purchase expensive hardware.
+</p>
+<ul>
+    <li>Google Colab</li>
+    <li>AWS EC2 GPU instances</li>
+    <li>Microsoft Azure Machine Learning</li>
+    <li>Google Cloud Platform</li>
+</ul>
+
+<h3>Training vs Inference Hardware</h3>
+<table>
+    <tr><th>Training</th><th>Inference</th></tr>
+    <tr>
+        <td>Used to teach the model.</td>
+        <td>Used to make predictions.</td>
+    </tr>
+    <tr>
+        <td>Usually needs more memory and computation.</td>
+        <td>Can run on smaller hardware.</td>
+    </tr>
+    <tr>
+        <td>Stores gradients and optimizer states.</td>
+        <td>Usually does not need gradients.</td>
+    </tr>
+</table>
+
+<div class="exam">
+    <strong>Exam Definition:</strong>
+    Deep learning hardware includes CPU, GPU, RAM, VRAM, and storage.
+    GPUs accelerate parallel computations, RAM stores working data,
+    VRAM holds GPU training data and parameters, and storage maintains
+    datasets and model files.
+</div>
+
+<!-- FINAL REVISION -->
+<div class="page-break"></div>
+<h2>Quick Revision: Important Concepts</h2>
+
+<table>
+    <tr><th>Topic</th><th>Key Point to Remember</th></tr>
+    <tr>
+        <td>Lightweight Models</td>
+        <td>Smaller models with lower memory and computational requirements.</td>
+    </tr>
+    <tr>
+        <td>Partial Fine-Tuning</td>
+        <td>Only selected pre-trained layers are trained.</td>
+    </tr>
+    <tr>
+        <td>Unfreezing</td>
+        <td>Making frozen layers trainable.</td>
+    </tr>
+    <tr>
+        <td>Feature Extraction</td>
+        <td>Using a frozen pre-trained model to generate features.</td>
+    </tr>
+    <tr>
+        <td>Quantization</td>
+        <td>Reducing numerical precision to optimize a model.</td>
+    </tr>
+    <tr>
+        <td>Model Adaptation</td>
+        <td>Adjusting a pre-trained model for a new task or domain.</td>
+    </tr>
+    <tr>
+        <td>Catastrophic Forgetting</td>
+        <td>Losing previously learned knowledge while learning new tasks.</td>
+    </tr>
+    <tr>
+        <td>Hardware Requirements</td>
+        <td>CPU, GPU, RAM, VRAM, and storage.</td>
+    </tr>
+    <tr>
+        <td>Transformer Encoder</td>
+        <td>Uses self-attention to create contextual input representations.</td>
+    </tr>
+    <tr>
+        <td>Transformer Architecture</td>
+        <td>Uses encoder and decoder components for sequence processing.</td>
+    </tr>
+</table>
+
+<h2>Important Differences for Exams</h2>
+
+<h3>Feature Extraction vs Fine-Tuning</h3>
+<table>
+    <tr><th>Feature Extraction</th><th>Fine-Tuning</th></tr>
+    <tr><td>Pre-trained layers are frozen.</td><td>Selected layers are unfrozen.</td></tr>
+    <tr><td>Only new classifier is trained.</td><td>Pre-trained weights are also updated.</td></tr>
+    <tr><td>Less computation.</td><td>More computation.</td></tr>
+</table>
+
+<h3>PTQ vs QAT</h3>
+<table>
+    <tr><th>PTQ</th><th>QAT</th></tr>
+    <tr><td>Performed after training.</td><td>Simulated during training.</td></tr>
+    <tr><td>Usually simpler.</td><td>Requires additional training.</td></tr>
+</table>
+
+<h3>Encoder vs Decoder</h3>
+<table>
+    <tr><th>Encoder</th><th>Decoder</th></tr>
+    <tr><td>Processes input.</td><td>Generates output.</td></tr>
+    <tr><td>Uses self-attention.</td><td>Uses masked self-attention and cross-attention in the original architecture.</td></tr>
+</table>
+
+<h2>Important Terms</h2>
+<ul>
+    <li><strong>Transfer Learning:</strong> Reusing knowledge from a previously trained model for a new task.</li>
+    <li><strong>Pre-trained Model:</strong> A model already trained on a dataset before being adapted to another task.</li>
+    <li><strong>Weights:</strong> Learnable numerical parameters of a neural network.</li>
+    <li><strong>Frozen Layer:</strong> A layer whose weights are not updated during training.</li>
+    <li><strong>Fine-Tuning:</strong> Further training a pre-trained model on a target dataset.</li>
+    <li><strong>Inference:</strong> Using a trained model to make predictions.</li>
+    <li><strong>Epoch:</strong> One complete pass through the training dataset.</li>
+    <li><strong>Batch Size:</strong> Number of training samples processed before an update.</li>
+    <li><strong>Learning Rate:</strong> Controls the size of weight updates during optimization.</li>
+    <li><strong>Attention:</strong> A mechanism that helps a model focus on relevant parts of its input.</li>
+</ul>
+
+<hr>
+
+<p style="text-align:center; margin-top:35px;">
+    <strong>End of Study Notes</strong><br>
+    <span class="small">Generated using GPT-6 | Document Code: 2547254</span>
+</p>
+
+</div>
+</body>
+</html>

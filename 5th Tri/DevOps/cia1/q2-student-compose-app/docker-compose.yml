@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: student-compose-backend:1.0
+    container_name: student-compose-backend
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: student-compose-frontend:1.0
+    container_name: student-compose-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend

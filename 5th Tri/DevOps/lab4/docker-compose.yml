@@ -1,0 +1,36 @@
+services:
+  backend:
+    build: ./backend
+    container_name: vault-backend
+    environment:
+      PORT: 4000
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - uploads-data:/data/uploads      # named volume -> files survive restarts
+    networks:
+      - app-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4000/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: vault-frontend
+    ports:
+      - "8080:80"                       # only the frontend is exposed to the host
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - app-net
+    restart: unless-stopped
+
+networks:
+  app-net:
+    driver: bridge
+
+volumes:
+  uploads-data:
