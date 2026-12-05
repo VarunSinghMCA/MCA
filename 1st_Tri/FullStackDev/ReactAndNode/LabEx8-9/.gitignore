@@ -1,0 +1,139 @@
+# ============================================
+# Node.js / General
+# ============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Logs
+logs
+*.log
+*.log.*
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Cache
+.cache/
+.npm/
+.tmp/
+dist/
+build/
+coverage/
+lib/
+
+# ============================================
+# TypeScript
+# ============================================
+*.tsbuildinfo
+*.d.ts
+
+# Frontend (React/Next/Vite)
+# ============================================
+# React / Vite / Next.js build
+frontend/build/
+frontend/dist/
+frontend/.next/
+frontend/out/
+frontend/.turbo/
+
+# Frontend cache
+frontend/.cache/
+frontend/.vite/
+frontend/.vercel/
+
+# React Native (if applicable)
+.expo/
+*.expo-shared/
+
+# Test coverage
+frontend/coverage/
+
+# ============================================
+# Backend (Express/Node.js with TS)
+# ============================================
+backend/dist/
+backend/build/
+backend/coverage/
+backend/.tscache/
+backend/.cache/
+backend/.idea/
+
+# Multer uploads (ignore uploaded files)
+uploads/
+backend/uploads/
+tmp/
+temp/
+
+# ============================================
+# Prisma
+# ============================================
+prisma/dev.db
+prisma/dev.db-journal
+prisma/test.db
+prisma/test.db-journal
+prisma/prod.db
+prisma/prod.db-journal
+
+# Prisma migrations (keep schema, ignore generated)
+prisma/migrations/**/README.md
+prisma/migrations/**/migration.sql
+
+# Generated Prisma client
+node_modules/.prisma/
+prisma/generated/
+
+# ============================================
+# Cloudinary / Local storage
+# ============================================
+cloudinary/
+cloudinary_uploads/
+backend/cloudinary/
+*.cloudinary.json
+
+# ============================================
+# IDE / Editor configs
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# ============================================
+# Misc
+# ============================================
+# Ignore backups
+*.bak
+*.backup
+
+# Ignore test snapshots
+__snapshots__/
+
+# Ignore temporary dev files
+*.local
+*.temp
+*.tmp
+
+# Ignore lockfiles (optional, keep if you want consistency)
+*.lock
