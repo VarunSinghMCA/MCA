@@ -1,0 +1,10 @@
+{
+  "users": [
+    {
+      "username": "Varun",
+      "encrypted_password": "UHY8edMcJ/ACnp9de1L8ufVORry7LZa+eS8uJh1X0YPNEOl/",
+      "role": "admin",
+      "created_at": "2026-03-13T04:50:32Z"
+    }
+  ]
+}
