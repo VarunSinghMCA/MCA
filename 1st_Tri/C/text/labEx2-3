@@ -1,0 +1,286 @@
+Lab Ex 2:
+Great — your memory game in C already includes solid implementations of **Decision Making and Branching** (Lab 3) and **Looping** (Lab 4). Here's a breakdown showing **where and how** these are used, followed by **extra functionality ideas** that use these concepts further without duplicating what’s already there.
+
+---
+
+### ✅ Already Implemented Functionalities
+
+#### **Lab 3: Decision Making and Branching**
+
+Used in:
+
+* Input validation:
+
+  ```c
+  if (scanf("%d %d", &x1, &y1) != 2 || x1 < 1 || x1 > SIZE || y1 < 1 || y1 > SIZE || revealed[x1-1][y1-1])
+  ```
+* Match checking:
+
+  ```c
+  if (board[x1][y1] == board[x2][y2])
+  ```
+* Menu and input choices:
+
+  ```c
+  switch (choice) {
+      case 1: ...
+      case 2: ...
+  }
+  ```
+
+#### **Lab 4: Looping**
+
+Used in:
+
+* Initializing and shuffling board (`for` loops)
+* Input validation (`while (1)` loops)
+* Main gameplay loop (`while (pairsFound < 8)`)
+* Menu loop (`do...while` for replay)
+
+---
+
+### 🔄 Now, Let’s Add Extra Functionalities Using **Branching** & **Looping**
+
+#### ✅ Feature 1: Show Number of Attempts Left (Max 25 attempts)
+
+**Uses branching (`if`) and loop control**
+
+Add a `MAX_ATTEMPTS` constant:
+
+```c
+#define MAX_ATTEMPTS 25
+```
+
+Modify this part in `playGame()`:
+
+```c
+while (pairsFound < (SIZE * SIZE) / 2 && attempts < MAX_ATTEMPTS)
+```
+
+And after the loop:
+
+```c
+if (pairsFound == (SIZE * SIZE) / 2) {
+    printf("Congratulations! You found all pairs!\n");
+    printf("Total attempts: %d\n", attempts);
+} else {
+    printf("Game Over! You’ve used all %d attempts.\n", MAX_ATTEMPTS);
+}
+```
+
+---
+
+#### ✅ Feature 2: Timer — Show Total Time Taken
+
+**Uses decision branching and loop ends**
+
+At the top of `playGame()`:
+
+```c
+time_t startTime = time(NULL);
+```
+
+At the end:
+
+```c
+time_t endTime = time(NULL);
+printf("Time taken: %ld seconds\n", endTime - startTime);
+```
+
+---
+
+#### ✅ Feature 3: Show Progress as Percentage
+
+At the end of every round inside the `while` loop:
+
+```c
+float progress = (float)pairsFound / ((SIZE * SIZE) / 2) * 100;
+printf("Progress: %.2f%%\n", progress);
+```
+
+---
+
+#### ✅ Feature 4: Display Matched Pairs After Game
+
+Store found pairs in an array:
+
+```c
+char matchedPairs[8];
+int matchIndex = 0;
+```
+
+When a match is found:
+
+```c
+matchedPairs[matchIndex++] = board[x1][y1];
+```
+
+After game ends:
+
+```c
+printf("Matched Pairs: ");
+for (int i = 0; i < matchIndex; i++) {
+    printf("%c ", matchedPairs[i]);
+}
+printf("\n");
+```
+
+---
+
+### ✅ Final Summary
+
+Your code **already meets** Lab 3 (Decision Making & Branching) and Lab 4 (Looping) requirements. To **enhance learning and the game**, you can optionally **add**:
+
+| Feature              | Concepts Reinforced        |
+| -------------------- | -------------------------- |
+| Limited attempts     | `if`, loop condition       |
+| Timer                | Start/stop logic           |
+| Progress bar         | Math + conditional display |
+| Matched pair tracker | Arrays, loops              |
+
+Would you like me to implement these new features directly into your code?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Lab Ex - 3:
+Great! Let's implement **Lab 5: Add more features using two or three-dimensional arrays** into your Memory Game in C.
+
+---
+
+### ✅ Objective of Lab 5:
+
+Use **2D** and **3D arrays** to add **new game features**. Since you're already using 2D arrays for the board, we’ll enhance that use, and introduce a **3D array** for a new feature like **game history tracking**.
+
+---
+
+## 🧠 Feature Plan
+
+### ✅ 1. **Use of Two-Dimensional Arrays (Already Implemented)**
+
+* `char board[4][4]` → Holds the card symbols.
+* `int revealed[4][4]` → Keeps track of which cards are flipped.
+* We'll enhance this with an additional **`int matched[4][4]`** to separately track matched cards.
+
+### ✅ 2. **New: Use of Three-Dimensional Array**
+
+**Feature: Match History Tracking**
+
+We'll keep a 3D array:
+
+```c
+char history[25][2][2];
+```
+
+* Max 25 moves.
+* Each move stores two cards.
+* Format:
+
+  * `history[i][0][0]` = board symbol 1
+  * `history[i][0][1]` = row/column string like "1,2"
+  * `history[i][1][0]` = board symbol 2
+  * `history[i][1][1]` = row/column string like "3,4"
+
+We’ll display this at the end of the game.
+
+---
+
+### ✅ Updated Code Snippet (Only Changes from Original)
+
+#### 🔁 Add to top of `playGame()`:
+
+```c
+char history[MAX_ATTEMPTS][2][2]; // 3D array to track move history
+int matched[SIZE][SIZE] = {0};    // 2D array to track matched status separately
+```
+
+---
+
+#### ✅ When cards match, log them to history:
+
+Inside the main loop after user picks cards:
+
+```c
+// Record move in history
+history[attempts - 1][0][0] = board[x1][y1];
+history[attempts - 1][0][1] = (char)((x1 + 1) * 10 + (y1 + 1)); // encode 2-digit coord
+
+history[attempts - 1][1][0] = board[x2][y2];
+history[attempts - 1][1][1] = (char)((x2 + 1) * 10 + (y2 + 1));
+
+if (board[x1][y1] == board[x2][y2]) {
+    printf("Match found!\n");
+    matched[x1][y1] = 1;
+    matched[x2][y2] = 1;
+    matchedPairs[matchIndex++] = board[x1][y1];
+    pairsFound++;
+} else {
+    printf("No match. Try again.\n");
+    revealed[x1][y1] = 0;
+    revealed[x2][y2] = 0;
+}
+```
+
+---
+
+#### ✅ At end of game, display history from 3D array:
+
+```c
+// Show move history using 3D array
+printf("\n--- Move History (Symbol @ Position) ---\n");
+for (int i = 0; i < attempts; i++) {
+    int pos1 = (int)history[i][0][1];
+    int pos2 = (int)history[i][1][1];
+    printf("Move %d: %c@(%d,%d) and %c@(%d,%d)\n", i + 1,
+           history[i][0][0], pos1 / 10, pos1 % 10,
+           history[i][1][0], pos2 / 10, pos2 % 10);
+}
+```
+
+---
+
+## ✅ Summary of Lab 5 Enhancements
+
+| Feature             | Array Type | Purpose                                         |
+| ------------------- | ---------- | ----------------------------------------------- |
+| `board[4][4]`       | 2D array   | Symbol layout                                   |
+| `revealed[4][4]`    | 2D array   | Revealed cards                                  |
+| `matched[4][4]`     | 2D array   | Track matched cards separately                  |
+| `history[25][2][2]` | 3D array   | Stores history of each move (symbol + position) |
+
+---
+
+## ✅ Result
+
+Your updated program now:
+
+* Tracks game history using a 3D array
+* Separately tracks matched cards with an additional 2D array
+* Reinforces Lab 5: Application of multidimensional arrays
+
+Would you like me to merge these changes into the full code for easy copy-pasting?
